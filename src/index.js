@@ -1,36 +1,35 @@
-import loadContact from "./contact.js";
-import loadHome from "./home.js";
-import loadMenu from "./menu.js";
+import loadContact from './contact.js';
+import loadHome from './home.js';
+import loadMenu from './menu.js';
+import './style.css';
 
 const container = document.getElementById('content');
-container.appendChild(loadHome());
+const navButtons = {
+    Home: document.getElementById('Home'),
+    Menu: document.getElementById('Menu'),
+    Contact: document.getElementById('Contact'),
+};
 
-
-const menuBtn = document.getElementById('Menu');
-const homeBtn = document.getElementById('Home');
-const contactBtn = document.getElementById('Contact');
-
-
-menuBtn.addEventListener('click' , () => {
-
-container.innerHTML = ''
-container.appendChild(loadMenu()) ;
-
-});
-
-homeBtn.addEventListener('click', ()=>{
+function renderTab(tabName) {
     container.innerHTML = '';
-    container.appendChild(loadHome());
 
-});
+    Object.entries(navButtons).forEach(([name, btn]) => {
+        btn.classList.toggle('active', name === tabName);
+    });
 
-contactBtn.addEventListener('click', () => {
+    if (tabName === 'Home') {
+        container.appendChild(loadHome(renderTab));
+    } else if (tabName === 'Menu') {
+        container.appendChild(loadMenu());
+    } else if (tabName === 'Contact') {
+        container.appendChild(loadContact());
+    }
 
-container.innerHTML = '';
-container.appendChild(loadContact());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
+navButtons.Home.addEventListener('click', () => renderTab('Home'));
+navButtons.Menu.addEventListener('click', () => renderTab('Menu'));
+navButtons.Contact.addEventListener('click', () => renderTab('Contact'));
 
-
-
-
-});
+renderTab('Home');
